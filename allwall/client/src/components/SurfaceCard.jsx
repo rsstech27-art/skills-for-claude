@@ -16,18 +16,19 @@ export function SurfaceCard({ item, panels, brands, onDelete, onEdit }) {
 
   return (
     <div className="surface-card">
-      <div className="card-actions">
-        <button className="edit-item-btn" onClick={() => onEdit(item)} aria-label="Редактировать позицию">
-          Изменить
-        </button>
-        <button className="delete-item-btn" onClick={() => onDelete(item.id)} aria-label="Удалить позицию">
-          Удалить ✕
-        </button>
-      </div>
-
       <div className="surface-card-top">
         <span className="surface-type">{TYPE_LABELS[item.type] || item.type}</span>
-        <span className="surface-total mono">{formatMoney(r.total)} ₽</span>
+        <div className="card-top-right">
+          <div className="card-actions">
+            <button className="edit-item-btn" onClick={() => onEdit(item)} aria-label="Редактировать позицию">
+              Изменить
+            </button>
+            <button className="delete-item-btn" onClick={() => onDelete(item.id)} aria-label="Удалить позицию">
+              Удалить ✕
+            </button>
+          </div>
+          <span className="surface-total mono">{formatMoney(r.total)} ₽</span>
+        </div>
       </div>
 
       {panel && (

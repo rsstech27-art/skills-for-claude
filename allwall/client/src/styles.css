@@ -153,9 +153,8 @@ input, select { font-family: inherit; }
   background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 12px;
 }
 .edit-item-btn:hover { color: var(--blue); }
-.card-actions {
-  position: absolute; top: 18px; right: 22px; display: flex; gap: 14px;
-}
+.card-top-right { display: flex; align-items: center; gap: 18px; }
+.card-actions { display: flex; gap: 14px; }
 
 .dims {
   display: flex; align-items: center; gap: 18px; padding: 14px 0;
