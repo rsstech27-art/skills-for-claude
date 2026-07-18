@@ -1,0 +1,18 @@
+{
+  "name": "allwall-configurator",
+  "version": "0.1.0",
+  "description": "Расчётный конфигуратор All Wall для менеджеров",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node calc/calc-engine.test.js && node server/api/handlers.test.js && node kp/kp-generator.test.js",
+    "db:init": "psql $DATABASE_URL -f db/schema.sql",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "pg": "^8.11.5",
+    "playwright": "^1.46.0"
+  }
+}
