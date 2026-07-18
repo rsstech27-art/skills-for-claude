@@ -88,10 +88,10 @@ export function AddSurfaceForm({ panels, brands, editingItem, onAdd, onUpdate, o
     }
   }
 
-  const canShowLayoutEditor = LAYOUT_EDITOR_TYPES.includes(activeType) && isReadyForLayout(activeType, fields) && !!panelDims;
   const selectedPanel = panels.find((p) => String(p.id) === String(fields.panelId));
   const selectedBrand = selectedPanel && brands.find((b) => b.id === selectedPanel.brandId);
   const panelDims = selectedBrand ? { widthM: Number(selectedBrand.panelWidthM), heightM: Number(selectedBrand.panelHeightM) } : null;
+  const canShowLayoutEditor = LAYOUT_EDITOR_TYPES.includes(activeType) && isReadyForLayout(activeType, fields) && !!panelDims;
   const panelsByBrand = brands.map((b) => ({ brand: b, items: panels.filter((p) => p.brandId === b.id) }));
 
   return (
